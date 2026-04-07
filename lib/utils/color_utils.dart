@@ -1,0 +1,23 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+class ColorUtils {
+  ColorUtils._();
+
+  static const Color primaryColor = Color(0xff1565D8); // blue
+  static const Color secondaryColor = Color(0xffF6C800); // yellow
+  static const Color backgroundColor = Color(0xffF3F4F8);
+
+  static const Color white = Colors.white;
+  static const Color black = Colors.black;
+  static const Color greyText = Color(0xff6E6E73);
+  static const Color lightGrey = Color(0xffD9D9D9);
+  static const Color borderColor = Color(0xff8BC7FF);
+  static const Color overlayColor = Color(0xff000000);
+  static const Color iconGrey = Color(0xff616161);
+  static const Color grey = Color(0xff7A7A7A);
+  static const Color greenBg = Color(0xffDDF2EA);
+
+}
+
+
