@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class ColorUtils {
   ColorUtils._();
 
-  static const Color primaryColor = Color(0xff1565D8); // blue
-  static const Color secondaryColor = Color(0xffF6C800); // yellow
+  static const Color primaryColor = Color(0xff1565D8);
+  static const Color secondaryColor = Color(0xffF6C800);
   static const Color backgroundColor = Color(0xffF3F4F8);
-
   static const Color white = Colors.white;
   static const Color black = Colors.black;
   static const Color greyText = Color(0xff6E6E73);
@@ -16,8 +14,24 @@ class ColorUtils {
   static const Color overlayColor = Color(0xff000000);
   static const Color iconGrey = Color(0xff616161);
   static const Color grey = Color(0xff7A7A7A);
-  static const Color greenBg = Color(0xffDDF2EA);
+  static const Color softGreen = Color(0xffD7F2E9);
+  static const Color softPink = Color(0xffE7E2FF);
 
+  static const LinearGradient orangeGradient = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [
+      Color(0xffFDC31C),
+      Color(0xffFCEEB9),
+    ],
+  );
+
+  static const LinearGradient blueSoftGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [
+      Color(0xffC4E8FE),
+      Color(0xffC3E9FE),
+    ],
+  );
 }
-
-
