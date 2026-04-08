@@ -500,7 +500,7 @@ class TopHeaderContent extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
               decoration: BoxDecoration(
-                color: ColorUtils.white.withOpacity(0.55),
+                color: ColorUtils.white.withOpacity(0.5),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Row(
@@ -647,8 +647,7 @@ class TopPinnedSection extends StatelessWidget {
                             Color(0xffF7FBFE),
                           ],
                         ),
-                      )
-                          : null,
+                      ): null,
                       child: Icon(
                         item["icon"] as IconData,
                         size: 22,
@@ -702,21 +701,15 @@ class PinnedHeaderDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => maxHeight;
 
   @override
-  Widget build(
-      BuildContext context,
-      double shrinkOffset,
-      bool overlapsContent,
-      ) {
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent,) {
     final double topPadding = MediaQuery.of(context).padding.top;
     final bool isPinned = shrinkOffset > 0 || overlapsContent;
-
     return Container(
       color: const Color(0xffEAF7FF),
       padding: EdgeInsets.only(top: isPinned ? topPadding : 0),
       child: SizedBox.expand(child: child),
     );
   }
-
   @override
   bool shouldRebuild(covariant PinnedHeaderDelegate oldDelegate) {
     return maxHeight != oldDelegate.maxHeight ||

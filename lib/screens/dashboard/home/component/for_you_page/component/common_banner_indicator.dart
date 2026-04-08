@@ -1,3 +1,4 @@
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flipkar_project/utils/color_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -16,95 +17,101 @@ class CommonBannerWithIndicator extends StatefulWidget {
   });
 
   @override
-  State<CommonBannerWithIndicator> createState() =>
-      _CommonBannerWithIndicatorState();
+  State<CommonBannerWithIndicator> createState() => _CommonBannerWithIndicatorState();
 }
 
 class _CommonBannerWithIndicatorState extends State<CommonBannerWithIndicator> {
-  late final PageController _pageController;
   int currentBanner = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    _pageController = PageController();
-  }
-
-  @override
-  void dispose() {
-    _pageController.dispose();
-    super.dispose();
-  }
+  final CarouselSliderController _carouselController =
+  CarouselSliderController();
 
   @override
   Widget build(BuildContext context) {
+    if (widget.imageList.isEmpty) {
+      return Column(
+        children: [
+          SizedBox(
+            height: widget.height,
+            width: double.infinity,
+            child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 10),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(widget.borderRadius),
+                child: _errorPlaceholder(),
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+
     return Column(
       children: [
-        SizedBox(
-          height: widget.height,
-          width: double.infinity,
-          child: PageView.builder(
-            controller: _pageController,
-            itemCount: widget.imageList.length,
-            onPageChanged: (value) {
-              setState(() {
-                currentBanner = value;
-              });
-            },
-            itemBuilder: (context, index) {
-              return GestureDetector(
-                onTap: () {
-                  widget.onTap?.call(
-                    widget.imageList[index],
-                    index,
-                  );
-                },
-                child: Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 10),
-                  decoration: BoxDecoration(
-                    borderRadius:
-                    BorderRadius.circular(widget.borderRadius),
-                    color: Colors.white,
-                  ),
-                  child: ClipRRect(
-                    borderRadius:
-                    BorderRadius.circular(widget.borderRadius),
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        Image.network(
-                          widget.imageList[index],
-                          fit: BoxFit.cover,
-                          loadingBuilder: (context, child, progress) {
-                            if (progress == null) return child;
-                            return _gradientPlaceholder();
-                          },
-                          errorBuilder: (context, error, stackTrace) {
-                            return _errorPlaceholder();
-                          },
-                        ),
-
-                        /// dark overlay
-                        Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(
-                              widget.borderRadius,
-                            ),
-                            gradient: LinearGradient(
-                              begin: Alignment.bottomCenter,
-                              end: Alignment.topCenter,
-                              colors: [
-                                Colors.black.withOpacity(0.25),
-                                Colors.transparent,
-                              ],
-                            ),
+        CarouselSlider.builder(
+          carouselController: _carouselController,
+          itemCount: widget.imageList.length,
+          itemBuilder: (context, index, realIndex) {
+            return GestureDetector(
+              onTap: () {
+                widget.onTap?.call(widget.imageList[index], index);
+              },
+              child: Container(
+                width: double.infinity,
+                margin: const EdgeInsets.symmetric(horizontal: 8),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(widget.borderRadius),
+                  color: Colors.white,
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(widget.borderRadius),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Image.network(
+                        widget.imageList[index],
+                        fit: BoxFit.cover,
+                        loadingBuilder: (context, child, progress) {
+                          if (progress == null) return child;
+                          return _gradientPlaceholder();
+                        },
+                        errorBuilder: (context, error, stackTrace) {
+                          return _errorPlaceholder();
+                        },
+                      ),
+                      /// dark overlay
+                      Container(
+                        decoration: BoxDecoration(
+                          borderRadius:
+                          BorderRadius.circular(widget.borderRadius),
+                          gradient: LinearGradient(
+                            begin: Alignment.bottomCenter,
+                            end: Alignment.topCenter,
+                            colors: [
+                              Colors.black.withOpacity(0.25),
+                              Colors.transparent,
+                            ],
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
-              );
+              ),
+            );
+          },
+          options: CarouselOptions(
+            height: widget.height,
+            viewportFraction: 0.92,
+            enlargeCenterPage: false,
+            autoPlay: true,
+            autoPlayInterval: const Duration(seconds: 3),
+            autoPlayAnimationDuration: const Duration(milliseconds: 800),
+            autoPlayCurve: Curves.easeInOut,
+            enableInfiniteScroll: widget.imageList.length > 1,
+            onPageChanged: (index, reason) {
+              setState(() {
+                currentBanner = index;
+              });
             },
           ),
         ),
@@ -116,18 +123,11 @@ class _CommonBannerWithIndicatorState extends State<CommonBannerWithIndicator> {
           children: List.generate(
             widget.imageList.length, (index) => GestureDetector(
               onTap: () {
-                _pageController.animateToPage(
-                  index,
-                  duration:
-                  const Duration(milliseconds: 300),
-                  curve: Curves.easeInOut,
-                );
+                _carouselController.animateToPage(index);
               },
               child: AnimatedContainer(
-                duration:
-                const Duration(milliseconds: 250),
-                margin:
-                const EdgeInsets.symmetric(horizontal: 3),
+                duration: const Duration(milliseconds: 250),
+                margin: const EdgeInsets.symmetric(horizontal: 3),
                 height: 6,
                 width: currentBanner == index ? 20 : 6,
                 decoration: BoxDecoration(
@@ -145,8 +145,7 @@ class _CommonBannerWithIndicatorState extends State<CommonBannerWithIndicator> {
   Widget _gradientPlaceholder() {
     return Container(
       decoration: BoxDecoration(
-        borderRadius:
-        BorderRadius.circular(widget.borderRadius),
+        borderRadius: BorderRadius.circular(widget.borderRadius),
         gradient: const LinearGradient(
           colors: [
             Color(0xff1A032A),
@@ -163,8 +162,7 @@ class _CommonBannerWithIndicatorState extends State<CommonBannerWithIndicator> {
   Widget _errorPlaceholder() {
     return Container(
       decoration: BoxDecoration(
-        borderRadius:
-        BorderRadius.circular(widget.borderRadius),
+        borderRadius: BorderRadius.circular(widget.borderRadius),
         gradient: const LinearGradient(
           colors: [
             Color(0xff1A032A),

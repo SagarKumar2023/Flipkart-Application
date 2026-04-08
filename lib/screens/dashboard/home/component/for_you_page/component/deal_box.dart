@@ -169,7 +169,7 @@ class SummerEssentialBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 150,
+      height: 170,
       width: 120,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -178,7 +178,7 @@ class SummerEssentialBox extends StatelessWidget {
             onPressed:onTap,
             duration: Duration(milliseconds: 100),
             child: Container(
-              margin: const EdgeInsets.all(5),
+              margin: const EdgeInsets.only(right: 8),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
                 color: Color(0xffFDC31C).withOpacity(0.8),
@@ -186,7 +186,7 @@ class SummerEssentialBox extends StatelessWidget {
               child: Column(
                 children: [
                   Container(
-                    height: 92,
+                    height: 118,
                     width: double.infinity,
                     decoration: BoxDecoration(
                       color: Colors.white,
@@ -219,7 +219,7 @@ class SummerEssentialBox extends StatelessWidget {
                     text: title,
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
-                    textColor: ColorUtils.white,
+                    textColor: ColorUtils.black,
                     textAlign: TextAlign.center,
                     maxLine: 1,
                   ),
@@ -233,7 +233,7 @@ class SummerEssentialBox extends StatelessWidget {
             child: TextWidget(
               text: subTitle,
               fontSize: 11,
-              fontWeight: FontWeight.w500,
+              fontWeight: FontWeight.w600,
               textColor: ColorUtils.greyText,
               textAlign: TextAlign.center,
               maxLine: 1,
