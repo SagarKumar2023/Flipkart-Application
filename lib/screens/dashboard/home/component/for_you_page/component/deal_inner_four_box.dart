@@ -4,6 +4,7 @@ import 'package:flipkar_project/utils/spacing_utils.dart';
 import 'package:flipkar_project/widgets/text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounce/flutter_bounce.dart' as bounce;
+
 class DealInnerFourBox extends StatelessWidget {
   final Color? bgColor;
   final String heading;
