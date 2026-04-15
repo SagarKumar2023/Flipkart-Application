@@ -53,6 +53,8 @@ class _ForYouPageState extends State<ForYouPage> {
         const VerticalSpace(height: 12),
 
         CommonBannerWithIndicator(
+          autoPlayInterval: 2,
+          autoPlayAnimationDuration: 800,
           imageList: bannerList,
           onTap: (image, index) {
             debugPrint("Tapped: $index");

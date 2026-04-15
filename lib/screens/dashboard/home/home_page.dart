@@ -3,7 +3,7 @@ import 'package:flipkar_project/screens/dashboard/home/component/electronic_page
 import 'package:flipkar_project/screens/dashboard/home/component/fashion_page/fashion_page.dart';
 import 'package:flipkar_project/screens/dashboard/home/component/for_you_page/for_you_page.dart';
 import 'package:flipkar_project/screens/dashboard/home/component/home_ui_page.dart';
-import 'package:flipkar_project/screens/dashboard/home/component/mobiles_page.dart';
+import 'package:flipkar_project/screens/dashboard/home/component/mobiles_page/mobiles_page.dart';
 import 'package:flipkar_project/screens/dashboard/home/component/topAppbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flipkar_project/utils/color_utils.dart';

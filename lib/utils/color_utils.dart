@@ -17,8 +17,13 @@ class ColorUtils {
   static const Color iconGrey = Color(0xff616161);
   static const Color grey = Color(0xff7A7A7A);
   static const Color softGreen = Color(0xffD7F2E9);
-  static const Color softPink = Color(0xffE7E2FF);
   static const Color normalOrange = Color(0xffFCEEB9);
+  static const Color pink = Color(0xffE1C4EA);
+  static const Color softPink = Color(0xffE7E2FF);
+  static const Color normalPink = Color(0xffFDF1FF);
+
+
+
 
 
   static const LinearGradient orangeGradient = LinearGradient(

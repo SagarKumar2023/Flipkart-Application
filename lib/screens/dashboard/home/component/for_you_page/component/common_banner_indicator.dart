@@ -6,6 +6,8 @@ class CommonBannerWithIndicator extends StatefulWidget {
   final List<String> imageList;
   final double height;
   final double borderRadius;
+  final int autoPlayInterval;
+  final int autoPlayAnimationDuration;
   final Function(String image, int index)? onTap;
 
   const CommonBannerWithIndicator({
@@ -14,6 +16,8 @@ class CommonBannerWithIndicator extends StatefulWidget {
     this.height = 160,
     this.borderRadius = 18,
     this.onTap,
+    required this.autoPlayInterval,
+    required this.autoPlayAnimationDuration,
   });
 
   @override
@@ -104,8 +108,8 @@ class _CommonBannerWithIndicatorState extends State<CommonBannerWithIndicator> {
             viewportFraction: 0.92,
             enlargeCenterPage: false,
             autoPlay: true,
-            autoPlayInterval: const Duration(seconds: 3),
-            autoPlayAnimationDuration: const Duration(milliseconds: 800),
+            autoPlayInterval:  Duration(seconds:widget.autoPlayInterval),
+            autoPlayAnimationDuration:  Duration(milliseconds: widget.autoPlayAnimationDuration),
             autoPlayCurve: Curves.easeInOut,
             enableInfiniteScroll: widget.imageList.length > 1,
             onPageChanged: (index, reason) {
