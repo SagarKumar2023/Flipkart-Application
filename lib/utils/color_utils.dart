@@ -61,4 +61,49 @@ class ColorUtils {
       Color(0xffBEDFFE),
     ],
   );
+
+  static const LinearGradient top10BeautyBoxGradient = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [
+      Color(0xffFCBA70),
+      Color(0xffEF3770),
+    ],
+  );
+
+  static const LinearGradient trendingBrandGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomLeft,
+    colors: [
+      Color(0xffFAAECA),
+      Color(0xffFA5863),
+    ],
+  );
+
+  static const LinearGradient launchPartyGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [
+      Color(0xffEB2C6F),
+      Color(0xffFCA795),
+    ],
+  );
+
+  static const LinearGradient glambudgetGradient = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [
+      Color(0xffFEDA82),
+      Color(0xffFCBF3C),
+    ],
+  );
+
+  static const LinearGradient dermatApprovedGradient = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [
+      Color(0xffF9FDFE),
+      Color(0xff58B2DE),
+    ],
+  );
 }

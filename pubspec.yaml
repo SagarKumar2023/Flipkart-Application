@@ -71,6 +71,7 @@ flutter:
     - assets/icons/
     - assets/product_image/
     - assets/smart_saving_card/
+    - assets/product_image/beauty_trending_brands/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

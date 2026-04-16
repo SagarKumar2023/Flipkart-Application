@@ -1,4 +1,4 @@
-import 'package:flipkar_project/screens/dashboard/home/component/beauty_page.dart';
+import 'package:flipkar_project/screens/dashboard/home/component/beauty_page/beauty_page.dart';
 import 'package:flipkar_project/screens/dashboard/home/component/electronic_page.dart';
 import 'package:flipkar_project/screens/dashboard/home/component/fashion_page/fashion_page.dart';
 import 'package:flipkar_project/screens/dashboard/home/component/for_you_page/for_you_page.dart';
