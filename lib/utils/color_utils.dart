@@ -22,10 +22,6 @@ class ColorUtils {
   static const Color softPink = Color(0xffE7E2FF);
   static const Color normalPink = Color(0xffFDF1FF);
 
-
-
-
-
   static const LinearGradient orangeGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
