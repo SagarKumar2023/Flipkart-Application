@@ -57,8 +57,8 @@ class _HomePageState extends State<HomePage> {
           SliverPersistentHeader(
             pinned: true,
             delegate: PinnedHeaderDelegate(
-              minHeight: 166,
-              maxHeight: 166,
+              minHeight: 175,
+              maxHeight: 175,
               child: Container(
                 //color: const Color(0xffEAF7FF),
                 padding: const EdgeInsets.fromLTRB(10, 10, 10, 6),

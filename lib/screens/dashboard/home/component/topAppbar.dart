@@ -615,10 +615,10 @@ class TopPinnedSection extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 8),
         /// TabBar
         SizedBox(
-          height: 64,
+          height: 60,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: categories.length,
